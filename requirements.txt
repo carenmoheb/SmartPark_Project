@@ -1,0 +1,6 @@
+customtkinter>=5.2
+tkcalendar==1.6.1
+tzdata
+keyring
+pybind11>=3.0
+setuptools>=80

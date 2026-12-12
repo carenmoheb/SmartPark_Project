@@ -1,15 +1,52 @@
-# SmartPark personal edition
-This private copy contains your original accounts, saved email list and parking records. Do not publish it or share it with others.
-Extract into a fresh folder. Run Setup_and_Run.bat once using Windows Python 3.14 x64 and MSVC C++ build tools. The scheduled database migration creates a local backup. For later launches use Open_SmartPark.bat. Password autofill depends on Windows Credential Manager.
+# SmartPark – Smart Parking Management System
 
-## Booking rules
+SmartPark is a desktop application developed using C++, Python, CustomTkinter, SQLite, and pybind11. The project demonstrates the practical implementation of four software design patterns.
 
-- Cairo local time. Choose a future whole hour and an end time on the same date, including midnight at the end. A late arrival does not move the hourly deadline.
-- Dates specify the number of full units. Daily costs 432 EGP per 24 hours, Weekly 2,688 per 168 hours and Monthly 10,080 per 720 hours. Choose multiples of 1, 7 or 30 days. The end date is exclusive. The exact countdown starts at check-in on the first date.
-- Before check-in, the spot and vehicle are held through the latest possible departure (end of arrival day plus booked duration). Checking in releases unused time. Missed reservations are cancelled on refresh. Active overstays block check-in until checkout.
-- The booked price is retained for early departure. Each started extra hour costs 20 EGP, including partial minutes. Confirmation calculates again if the price changes. No payment is processed.
-- Old bookings retain original prices. Database initialization automatically backs up the database before schema migration or legacy cleanup, resolves obsolete undated legacy bookings (`Active` -> `Completed`, `Reserved` -> `Cancelled`), and preserves all valid scheduled reservations. Active checked-in vehicles stay `Occupied` until checkout even after their deadline so extra fees can apply.
-- Use one app instance per database. Dashboard stats and parking cards refresh every 15 seconds. Run tests with `py -m Tests.DatabaseTest`, `py -m Tests.DriverTest`, `py -m Tests.ScheduleTest`, and `py -m Tests.MigrationAndSyncTest`.
+## Design Patterns
 
+- Factory Method Pattern
+- Strategy Pattern
+- Observer Pattern
+- Singleton Pattern
 
-Edit Frontend/support_phone.txt to set the help number.
+## System Features
+
+- Driver and administrator accounts.
+- Vehicle registration and removal.
+- Parking space management.
+- Date-based reservations and availability checking.
+- Hourly, Daily, Weekly, and Monthly pricing strategies.
+- Automatic cancellation of missed reservations.
+- Check-in, check-out, and overstay fee calculation.
+- Parking status updates and notifications.
+
+## System Requirements
+
+- Windows 64-bit.
+- Python 3.14 (64-bit).
+- Microsoft Visual C++ Build Tools.
+
+## Installation and Setup
+
+1. Download or clone the repository.
+2. Extract the project into a folder if downloaded as a ZIP file.
+3. Run `Setup_and_Run.bat` to install the required dependencies and build the C++ backend.
+4. Launch the application using `Open_SmartPark.bat`.
+
+## Database and Accounts
+
+The database is initialized locally when the application runs. This repository does not include existing user accounts, saved login preferences, or personal parking records.
+
+New accounts must be created before using the system. Password autofill uses Windows Credential Manager.
+
+## Testing
+
+The Tests folder contains C++ and Python tests covering the design patterns, backend services, database operations, and reservation scheduling.
+
+## Project Report
+
+The final project report is included in `SmartPark_Final_Report.pdf`. It explains the system architecture, design patterns, UML class diagrams, component interactions, and design benefits.
+
+## GitHub Repository
+
+https://github.com/carenmoheb/SmartPark_Project
